@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Інтерактивний тест з теми «Функції за графіками» — 61 завдання НМТ і ЗНО">
+  <title>Функції за графіками — інтерактивний тест НМТ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute; overflow:hidden" aria-hidden="true">
+    <defs>
+      <pattern id="gridkl" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#817e7e" stroke-width="0.5"/></pattern>
+      <pattern id="grid10" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="#817e7e" stroke-width="0.5"/></pattern>
+      <marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000"/></marker>
+      <g id="axes"><line x1="-140" x2="140" marker-end="url(#arr)"/><text x="130" y="15" stroke="none" fill="#000">x</text><line y1="140" y2="-140" marker-end="url(#arr)"/><text x="-15" y="-130" stroke="none" fill="#000">y</text><text x="-15" y="15" stroke="none" fill="#000">0</text></g>
+    </defs>
+  </svg>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="На початок тесту">
+        <span class="brand-mark" aria-hidden="true">f(x)</span>
+        <span>
+          <strong>Підготовка до НМТ</strong>
+          <small>Тренувальний тест</small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="Змінити тему" title="Змінити тему">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.91-.1-1.35A7 7 0 0 1 13.35 3.1 9.7 9.7 0 0 0 12 3Z"/>
+          </svg>
+        </button>
+        <button class="button button-primary button-compact" id="finishTopButton" type="button">Завершити</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">НМТ / ЗНО · 61 завдання</p>
+          <h1>Функції за графіками.<br><span>Читаємо, аналізуємо, перетворюємо</span></h1>
+          <p class="hero-copy">Обирай відповіді у своєму темпі. Можна повертатися до будь-якого завдання — прогрес збережеться автоматично.</p>
+          <div class="hero-meta" aria-label="Інформація про тест">
+            <span><b>61</b> завдання</span>
+            <span><b>61</b> бал</span>
+            <span>Без обмеження часу</span>
+          </div>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <span class="formula formula-one">y = kx + b</span>
+          <span class="formula formula-two">y = x²</span>
+          <span class="formula formula-three">f(x)</span>
+          <div class="hero-number">61</div>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Тест">
+        <aside class="navigator">
+          <div class="progress-copy">
+            <span>Твій прогрес</span>
+            <strong id="progressText">0 із 61</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+          <div class="legend">
+            <span><i class="legend-dot answered"></i>Перевірено</span>
+            <span><i class="legend-dot current"></i>Поточне</span>
+          </div>
+          <div class="question-grid" id="questionGrid" aria-label="Навігація між завданнями"></div>
+          <button class="button button-ghost reset-button" id="resetButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M20 20v-6h-6M5.1 15a8 8 0 0 0 13.2 2M18.9 9A8 8 0 0 0 5.7 7"/></svg>
+            Почати заново
+          </button>
+        </aside>
+
+        <div class="test-stage">
+          <article class="question-card" id="questionCard" aria-live="polite"></article>
+          <div class="test-controls">
+            <button class="button button-secondary" id="prevButton" type="button">
+              <span aria-hidden="true">←</span> Назад
+            </button>
+            <span class="mobile-position" id="mobilePosition"></span>
+            <button class="button button-primary" id="nextButton" type="button">
+              Далі <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="result-panel" id="resultPanel" hidden aria-live="polite"></section>
+    </main>
+
+    <footer>
+      <span>Створено за добіркою «Функції за графіками»</span>
+      <span>Твої відповіді зберігаються лише на цьому пристрої</span>
+    </footer>
+  </div>
+
+  <div class="confirm-overlay" id="confirmOverlay" hidden>
+    <section class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+      <p class="eyebrow">Підтвердження</p>
+      <h2 id="confirmTitle">Підтвердьте дію</h2>
+      <p id="confirmMessage"></p>
+      <div class="confirm-actions">
+        <button class="button button-secondary" id="confirmCancelButton" type="button">Скасувати</button>
+        <button class="button button-primary" id="confirmAcceptButton" type="button">Підтвердити</button>
+      </div>
+    </section>
+  </div>
+
+  <template id="resultTemplate">
+    <div class="result-visual">
+      <svg class="score-ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="score-ring-bg" cx="60" cy="60" r="50"/>
+        <circle class="score-ring-value" cx="60" cy="60" r="50"/>
+      </svg>
+      <div class="score-number"><strong></strong><span>із 61</span></div>
+    </div>
+    <div class="result-copy">
+      <p class="eyebrow">Результат</p>
+      <h2></h2>
+      <p></p>
+      <div class="result-actions">
+        <button class="button button-primary review-button" type="button">Переглянути помилки</button>
+        <button class="button button-secondary retry-button" type="button">Пройти ще раз</button>
+      </div>
+    </div>
+  </template>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["\\(", "\\)"]],
+        displayMath: [["\\[", "\\]"]]
+      },
+      svg: { fontCache: "global" }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg.js"></script>
+  <script defer src="questions.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
